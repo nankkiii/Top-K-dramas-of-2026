@@ -1,239 +1,832 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Top K-Dramas of 2026: The Ultimate Watchlist</title>
-
-<style>
-    body {
-        margin: 0;
-        font-family: "Segoe UI", Arial, sans-serif;
-        background-color: #f8f7fb;
-        color: #333;
-        line-height: 1.6;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top K-Dramas of 2026 — Premium UI</title>
+  <meta name="description" content="A premium modern K-drama discovery website for 2026 featuring current and upcoming dramas, immersive visuals, animated browsing, and rich detail views." />
+  <style>
+    :root{
+      --bg:#070710;
+      --bg-2:#0d1020;
+      --panel:rgba(255,255,255,.07);
+      --panel-2:rgba(255,255,255,.1);
+      --stroke:rgba(255,255,255,.12);
+      --text:#f8f7ff;
+      --muted:#bdb9d8;
+      --soft:#9e99c7;
+      --pink:#ff4fa6;
+      --purple:#8d5bff;
+      --violet:#5b65ff;
+      --cyan:#40d4ff;
+      --gold:#f5d07a;
+      --green:#62d18f;
+      --danger:#ff7272;
+      --shadow:0 20px 50px rgba(0,0,0,.45);
+      --radius:28px;
+      --container:min(1200px, 92vw);
+      --nav-h:78px;
     }
-
-    header {
-        background-color: #dcd6f7;
-        padding: 20px;
-        text-align: center;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(141,91,255,.22), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(255,79,166,.22), transparent 26%),
+        radial-gradient(circle at 40% 100%, rgba(64,212,255,.12), transparent 26%),
+        linear-gradient(180deg, #070710 0%, #0a0d18 38%, #090c14 100%);
+      overflow-x:hidden;
     }
-
-    header h1 {
-        margin: 0;
-        font-size: 1.8rem;
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{width:var(--container);margin:0 auto}
+    .glass{
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow);
     }
-
-    nav {
-        margin-top: 10px;
+    .topbar{
+      position:sticky;top:0;z-index:80;
+      height:var(--nav-h);
+      display:flex;align-items:center;
+      background:rgba(7,7,16,.55);
+      backdrop-filter: blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.08);
     }
-
-    nav a {
-        margin: 0 10px;
-        text-decoration: none;
-        color: #444;
-        font-size: 0.9rem;
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1px}
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--pink),var(--purple) 55%, var(--cyan));
+      box-shadow:0 12px 35px rgba(141,91,255,.35);
+      font-size:1.1rem;
     }
-
-    nav a:hover {
-        text-decoration: underline;
+    .nav-links{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:.96rem}
+    .nav-links a{position:relative;padding:8px 2px}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:.3s ease}
+    .nav-links a:hover::after{width:100%}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05);color:var(--muted);font-size:.9rem;
     }
-
-    main {
-        max-width: 900px;
-        margin: 20px auto;
-        padding: 0 15px;
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:none;cursor:pointer;color:white;font-weight:700;letter-spacing:.1px;
+      padding:14px 18px;border-radius:16px;transition:transform .25s ease, box-shadow .25s ease, filter .25s ease, background .25s ease;
     }
-
-    .article-title {
-        font-size: 1.8rem;
-        text-align: center;
-        margin-bottom: 10px;
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 10px 30px rgba(141,91,255,.32)}
+    .btn-secondary{background:rgba(255,255,255,.07);border:1px solid var(--stroke)}
+    .hero{position:relative;padding:54px 0 28px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .95fr;gap:28px;align-items:stretch}
+    .hero-card{position:relative;border-radius:32px;overflow:hidden;min-height:620px}
+    .hero-media{
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(180deg, rgba(9,12,20,.10) 0%, rgba(9,12,20,.75) 62%, rgba(9,12,20,.96) 100%),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%20at%20night.jpg');
+      background-size:cover;background-position:center;
+      transform:scale(1.05);
+      animation:zoomPan 18s ease-in-out infinite alternate;
     }
-
-    .intro {
-        text-align: center;
-        background-color: #ffffff;
-        padding: 20px;
-        border-radius: 10px;
-        margin-bottom: 20px;
+    @keyframes zoomPan{0%{transform:scale(1.03) translateY(0)}100%{transform:scale(1.1) translateY(-12px)}}
+    .hero-glow{position:absolute;inset:auto auto -10% -14%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(255,79,166,.45), transparent 60%);filter:blur(45px)}
+    .hero-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:34px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.88rem;color:#f4d8ff;width:max-content}
+    .h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:.95;margin:18px 0 16px;font-weight:900;letter-spacing:-.05em;max-width:11ch}
+    .hero-sub{max-width:62ch;color:#e5dffb;line-height:1.65;font-size:1.03rem;margin-bottom:22px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    .quick-stats{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:12px;margin-top:26px}
+    .stat{padding:16px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+    .stat .num{font-size:1.55rem;font-weight:800}
+    .stat .label{color:var(--muted);font-size:.92rem;margin-top:4px}
+    .side-stack{display:grid;gap:18px}
+    .panel{border-radius:28px;padding:24px;position:relative;overflow:hidden}
+    .panel h3{margin:0 0 8px;font-size:1.35rem}
+    .panel p{margin:0;color:var(--muted);line-height:1.65}
+    .search-wrap{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:18px}
+    .search-input{
+      width:100%;padding:16px 18px;border-radius:18px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06);color:var(--text);font-size:1rem;outline:none;
     }
-
-    .card {
-        background-color: #ffffff;
-        padding: 18px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    .search-input::placeholder{color:#b7b4c9}
+    .mini-feature{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:stretch;margin-top:18px}
+    .mini-art{border-radius:22px;overflow:hidden;min-height:142px;background:linear-gradient(135deg, rgba(255,79,166,.28), rgba(64,212,255,.18));position:relative}
+    .mini-art::before{content:"";position:absolute;inset:0;background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Myeongdong%20Neon%20at%20Night,%20Seoul.jpg');background-size:cover;background-position:center;mix-blend:screen;opacity:.7}
+    .mini-copy{padding:6px 0}
+    .mini-copy h4{margin:0 0 8px;font-size:1.06rem}
+    .mini-copy ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.75}
+    .ticker{display:flex;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);padding:6px 0 0}
+    .ticker-track{display:flex;gap:14px;min-width:max-content;animation:marquee 28s linear infinite}
+    .ticker-pill{padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-size:.92rem}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    section{padding:28px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .section-title{font-size:2rem;margin:0 0 6px;letter-spacing:-.03em}
+    .section-desc{margin:0;color:var(--muted)}
+    .filters{display:flex;flex-wrap:wrap;gap:10px}
+    .filter-btn{
+      border:none;cursor:pointer;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--stroke);
+      padding:10px 14px;border-radius:999px;font-weight:700;transition:.25s ease;
     }
-
-    .card h2 {
-        margin-top: 0;
-        color: #6a5acd;
+    .filter-btn.active,.filter-btn:hover{color:white;background:linear-gradient(135deg, rgba(255,79,166,.22), rgba(91,101,255,.18));border-color:rgba(255,255,255,.18)}
+    .cards{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:18px}
+    .card{
+      position:relative;overflow:hidden;border-radius:28px;cursor:pointer;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));border:1px solid var(--stroke);
+      box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
     }
+    .card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);border-color:rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .card-media{position:relative;aspect-ratio:9/12;overflow:hidden}
+    .card-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .45s ease, filter .45s ease}
+    .card:hover .card-media img{transform:scale(1.08);filter:saturate(1.08)}
+    .card-gradient{position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,12,20,.02) 0%, rgba(9,12,20,.16) 38%, rgba(9,12,20,.88) 100%)}
+    .card-badges{position:absolute;top:16px;left:16px;display:flex;flex-wrap:wrap;gap:8px;z-index:2}
+    .badge{padding:7px 10px;border-radius:999px;font-size:.74rem;font-weight:800;border:1px solid rgba(255,255,255,.18);background:rgba(9,12,20,.45);backdrop-filter:blur(10px)}
+    .badge.live{background:rgba(98,209,143,.18);color:#d6ffe6}
+    .badge.upcoming{background:rgba(245,208,122,.17);color:#fff2cf}
+    .badge.hot{background:rgba(255,79,166,.18);color:#ffe1f0}
+    .card-content{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 16px;z-index:2}
+    .card-title{font-size:1.18rem;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;color:#e9e6fb;font-size:.88rem;opacity:.95}
+    .meta span{background:rgba(255,255,255,.08);padding:6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08)}
+    .card-desc{margin:12px 0 0;color:#ddd7fb;line-height:1.55;font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .grid-two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .editorial{padding:24px;border-radius:28px;position:relative;overflow:hidden}
+    .editorial::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 12%, rgba(64,212,255,.16), transparent 28%), radial-gradient(circle at 18% 100%, rgba(255,79,166,.18), transparent 24%)}
+    .editorial .columns{position:relative;display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:14px;margin-top:18px}
+    .mini-card{padding:18px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .mini-card h4{margin:0 0 8px;font-size:1rem}
+    .mini-card p{margin:0;color:var(--muted);line-height:1.6;font-size:.94rem}
+    .showcase{position:relative;border-radius:28px;overflow:hidden;min-height:100%}
+    .showcase .showcase-bg{position:absolute;inset:0;background-image:linear-gradient(180deg, rgba(9,12,20,.08), rgba(9,12,20,.8) 72%, rgba(9,12,20,.95) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Gyeongbokgung%20%28palace%29.jpg');background-size:cover;background-position:center}
+    .showcase .inner{position:relative;z-index:1;padding:26px;display:flex;flex-direction:column;justify-content:end;height:100%}
+    .showcase h3{font-size:1.55rem;margin:0 0 10px}
+    .showcase p{margin:0;color:#e6e1fb;line-height:1.7}
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#f0ebff;font-size:.88rem}
+    .newsletter{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .cta-panel{padding:28px;border-radius:30px;position:relative;overflow:hidden}
+    .cta-panel::before{content:"";position:absolute;right:-10%;top:-25%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(141,91,255,.28), transparent 60%);filter:blur(10px)}
+    .cta-panel h3{font-size:1.9rem;line-height:1.02;margin:0 0 12px;letter-spacing:-.04em}
+    .cta-panel p{margin:0;color:var(--muted);line-height:1.7;max-width:58ch}
+    .signup{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:20px}
+    .small-note{color:#a9a2d8;font-size:.84rem;margin-top:10px}
+    .credits{padding:18px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .credits h4{margin:0 0 10px;font-size:1rem}
+    .credits ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.8}
+    footer{padding:28px 0 42px;color:#a6a1cf}
+    .footer-grid{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .float-orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), rgba(255,255,255,.08) 35%, transparent 70%);filter:blur(.2px);pointer-events:none;animation:float 9s ease-in-out infinite}
+    .orb-a{width:170px;height:170px;right:-32px;top:110px;background:radial-gradient(circle at 35% 35%, rgba(64,212,255,.4), rgba(64,212,255,.08) 35%, transparent 68%)}
+    .orb-b{width:200px;height:200px;left:-70px;bottom:-10px;background:radial-gradient(circle at 40% 40%, rgba(255,79,166,.35), rgba(255,79,166,.08) 35%, transparent 68%);animation-delay:-3s}
+    @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-14px) translateX(8px)}}
 
-    .meta {
-        font-size: 0.85rem;
-        color: #777;
-        margin-bottom: 10px;
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:100;
+      background:rgba(4,6,12,.72);backdrop-filter:blur(12px);padding:18px;
     }
+    .modal.open{display:flex}
+    .modal-dialog{width:min(1100px, 96vw);max-height:92vh;overflow:auto;border-radius:30px;position:relative}
+    .modal-grid{display:grid;grid-template-columns:420px 1fr;gap:0}
+    .modal-media{position:relative;min-height:620px;background:#0c1020}
+    .modal-media img{width:100%;height:100%;object-fit:cover}
+    .modal-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,12,20,.06), rgba(9,12,20,.35) 35%, rgba(9,12,20,.9) 100%)}
+    .modal-body{padding:30px 30px 28px;position:relative}
+    .close-btn{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;cursor:pointer}
+    .modal-title{font-size:2.1rem;letter-spacing:-.04em;line-height:.98;margin:0 0 12px;padding-right:52px}
+    .modal-sub{margin:0;color:var(--muted);line-height:1.75}
+    .stats-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;margin:22px 0}
+    .stat-box{padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .stat-box .k{color:#9f99c9;font-size:.84rem;text-transform:uppercase;letter-spacing:.08em}
+    .stat-box .v{margin-top:8px;font-weight:800;line-height:1.4}
+    .detail-list{display:grid;gap:14px;margin-top:10px}
+    .detail-item h5{margin:0 0 7px;font-size:.85rem;color:#aca6d3;text-transform:uppercase;letter-spacing:.08em}
+    .detail-item p{margin:0;color:#f4f1ff;line-height:1.75}
+    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .source-note{margin-top:18px;color:#bdb7de;font-size:.86rem;line-height:1.6}
 
-    footer {
-        text-align: center;
-        padding: 20px;
-        font-size: 0.85rem;
-        color: #666;
+    @media (max-width: 1080px){
+      .hero-grid,.grid-two,.newsletter,.modal-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .editorial .columns{grid-template-columns:1fr}
+      .modal-media{min-height:360px}
     }
-
-    @media (max-width: 600px) {
-        header h1 {
-            font-size: 1.4rem;
-        }
-
-        .article-title {
-            font-size: 1.4rem;
-        }
+    @media (max-width: 720px){
+      .topbar{height:auto;padding:14px 0}
+      .nav-wrap{flex-wrap:wrap}
+      .nav-links{display:none}
+      .hero-card{min-height:560px}
+      .h1{max-width:none}
+      .cards{grid-template-columns:1fr}
+      .quick-stats{grid-template-columns:1fr 1fr}
+      .search-wrap,.signup{grid-template-columns:1fr}
+      .mini-feature{grid-template-columns:1fr}
+      .hero-content,.panel,.cta-panel{padding:22px}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .footer-grid{flex-direction:column;align-items:flex-start}
+      .modal-body{padding:22px}
+      .modal-title{font-size:1.7rem}
     }
-</style>
+  </style>
 </head>
-
 <body>
-
-<header>
-    <h1>Top K-Dramas of 2026</h1>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">Recommendations</a>
-        <a href="#">Upcoming</a>
-        <a href="#">Rankings</a>
-    </nav>
-</header>
-
-<main>
-    <h2 class="article-title">The Ultimate Watchlist with Detailed Recommendations</h2>
-
-    <div class="intro">
-        <p>K-dramas in 2026 are offering one of the most balanced lineups in recent years, blending high-profile romance hits, bold genre experiments, and emotionally grounded storytelling. Whether you’re in the mood for an easy binge, a gripping thriller, or a comforting slow-burn romance, this guide breaks down the most talked-about titles—with just enough detail to help you decide what to watch next.</p>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-badge">🎬</span>
+        <span>Top K-Dramas of 2026</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#discover">Discover</a>
+        <a href="#trending">Trending</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#editor-picks">Editor’s Picks</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="chip">✨ Premium UI</span>
+        <a class="btn btn-primary" href="#discover">Explore Now</a>
+      </div>
     </div>
+  </header>
 
-    <div class="card">
-        <h2>Perfect Crown</h2>
-        <div class="meta">Genre: Romance, comedy, drama</div>
-        <p><strong>Summary:</strong> Set in a modern constitutional monarchy, this drama follows a contract marriage between two high-profile figures navigating royal expectations, public scrutiny, and unexpected emotional growth.</p>
-        <p><strong>Why it stands out:</strong> With IU and Byeon Woo-seok leading the cast, this drama combines star power with a highly bingeable premise. The polished production, royal setting, and “fake relationship becoming real” trope make it one of the most accessible event dramas of the year.</p>
-        <p><strong>Best for:</strong> Viewers who enjoy glamorous settings, emotional payoffs, and easy-to-follow romance with high stakes.</p>
+  <main id="top">
+    <section class="hero">
+      <span class="float-orb orb-a"></span>
+      <span class="float-orb orb-b"></span>
+      <div class="container hero-grid">
+        <article class="hero-card glass reveal">
+          <div class="hero-media"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <span class="eyebrow">💖 Curated romance • fantasy • thriller • office drama</span>
+            <h1 class="h1">Your premium K-drama watchlist for 2026</h1>
+            <p class="hero-sub">
+              A cinematic, binge-worthy discovery hub built for K-drama lovers — featuring trending series, upcoming releases, dreamy visuals,
+              animated interactions, and detailed drama cards you can browse like a streaming app.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#discover">Start watching vibes</a>
+              <a class="btn btn-secondary" href="#upcoming">See upcoming dramas</a>
+            </div>
+            <div class="quick-stats">
+              <div class="stat glass"><div class="num">8</div><div class="label">Featured dramas</div></div>
+              <div class="stat glass"><div class="num">2026</div><div class="label">Current season focus</div></div>
+              <div class="stat glass"><div class="num">4</div><div class="label">Genre filters</div></div>
+              <div class="stat glass"><div class="num">1 click</div><div class="label">Detail modal</div></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="side-stack">
+          <article class="panel glass reveal" style="transition-delay:.08s">
+            <h3>Find your next obsession</h3>
+            <p>Search by title, actor, vibe, or platform. Try “IU”, “fantasy”, “Netflix”, or “office romance”.</p>
+            <div class="search-wrap">
+              <input id="searchInput" class="search-input" type="text" placeholder="Search dramas, casts, platforms, vibes…" />
+              <button id="clearSearch" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+            <div class="mini-feature">
+              <div class="mini-art glass"></div>
+              <div class="mini-copy">
+                <h4>Premium moodboard aesthetic</h4>
+                <ul>
+                  <li>Glassmorphism + cinematic gradients</li>
+                  <li>Scroll reveal, hover lift, and micro-interactions</li>
+                  <li>Responsive card-based browsing experience</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel glass reveal" style="transition-delay:.16s">
+            <h3>What’s hot right now</h3>
+            <p>Fan-favourite 2026 releases are blending romance, alternate monarchy, Joseon fantasy, superhero chaos, crime, and workplace butterflies.</p>
+            <div class="ticker" aria-hidden="true">
+              <div class="ticker-track">
+                <span class="ticker-pill">Perfect Crown</span>
+                <span class="ticker-pill">Can This Love Be Translated?</span>
+                <span class="ticker-pill">The WONDERfools</span>
+                <span class="ticker-pill">My Royal Nemesis</span>
+                <span class="ticker-pill">Bloody Flower</span>
+                <span class="ticker-pill">See You at Work Tomorrow!</span>
+                <span class="ticker-pill">Perfect Crown</span>
+                <span class="ticker-pill">Can This Love Be Translated?</span>
+                <span class="ticker-pill">The WONDERfools</span>
+                <span class="ticker-pill">My Royal Nemesis</span>
+                <span class="ticker-pill">Bloody Flower</span>
+                <span class="ticker-pill">See You at Work Tomorrow!</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="discover">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Discover dramas by mood</h2>
+            <p class="section-desc">Browse a curated mix of 2026 standouts and buzzy recent releases.</p>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="romance">Romance</button>
+            <button class="filter-btn" data-filter="fantasy">Fantasy</button>
+            <button class="filter-btn" data-filter="thriller">Thriller</button>
+            <button class="filter-btn" data-filter="comedy">Comedy</button>
+          </div>
+        </div>
+        <div class="cards" id="cardGrid"></div>
+      </div>
+    </section>
+
+    <section id="editor-picks">
+      <div class="container grid-two reveal">
+        <article class="editorial glass">
+          <div class="section-head" style="margin-bottom:8px">
+            <div>
+              <h2 class="section-title" style="margin-bottom:4px">Editor’s picks</h2>
+              <p class="section-desc">If you only start with three, start here.</p>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="mini-card">
+              <h4>For elegant romance</h4>
+              <p><strong>Perfect Crown</strong> serves palace politics, chemistry, and lush visual energy in a modern constitutional monarchy setting.</p>
+            </div>
+            <div class="mini-card">
+              <h4>For dreamy rom-com lovers</h4>
+              <p><strong>Can This Love Be Translated?</strong> gives star-crossed workplace intimacy with a multilingual twist and swoony global settings.</p>
+            </div>
+            <div class="mini-card">
+              <h4>For chaos + heart</h4>
+              <p><strong>The WONDERfools</strong> mixes Y2K apocalypse vibes, found-family comedy, and unpredictable superpowers.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase glass">
+          <div class="showcase-bg"></div>
+          <div class="inner">
+            <span class="eyebrow">👑 Palace-core meets modern Seoul</span>
+            <h3>Build your blog around immersive K-drama moods</h3>
+            <p>
+              This layout is designed to feel premium and editorial — like a fusion of a streaming platform, fan site, and digital magazine.
+              It is ideal for your <em>Top K-Dramas of 2026</em> blog.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Glass cards</span>
+              <span class="pill">Animated scroll reveal</span>
+              <span class="pill">Search + filters</span>
+              <span class="pill">Detail modal</span>
+              <span class="pill">Responsive layout</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="trending">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Trending storylines in 2026</h2>
+            <p class="section-desc">The themes fans are gravitating toward this year.</p>
+          </div>
+        </div>
+        <div class="editorial glass">
+          <div class="columns">
+            <div class="mini-card">
+              <h4>Contract romance with prestige visuals</h4>
+              <p>Modern monarchy and high-society romance are back in a polished, aspirational way — elegant wardrobes, sharp banter, and palace tension.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Fantasy + time-slip heroine energy</h4>
+              <p>Joseon-to-modern-world fish-out-of-water plots continue to be catnip when anchored by a witty female lead and enemies-to-lovers chemistry.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Clumsy heroes with real heart</h4>
+              <p>Superpowers, retro settings, and found-family ensembles are landing especially well when the emotional core feels warm and grounded.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="upcoming">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Upcoming & on-the-radar</h2>
+            <p class="section-desc">A few additional titles worth tracking for your next blog update.</p>
+          </div>
+        </div>
+        <div class="grid-two">
+          <article class="cta-panel glass">
+            <span class="eyebrow">📅 Next update section idea</span>
+            <h3>Launch this as a weekly refresh post</h3>
+            <p>
+              Add a blog routine like: <strong>new teasers</strong>, <strong>currently airing highlights</strong>, <strong>best chemistry of the week</strong>,
+              and <strong>upcoming release countdowns</strong>. This design is already structured for fresh content drops.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Countdown cards</span>
+              <span class="pill">Teaser trailers</span>
+              <span class="pill">Cast spotlight</span>
+              <span class="pill">Episode reactions</span>
+            </div>
+          </article>
+          <article class="credits glass">
+            <h4>Nice add-ons for your next version</h4>
+            <ul>
+              <li>A “My Watchlist” save button stored in local browser storage</li>
+              <li>A separate “Upcoming 2026 K-Dramas” page generated from your research agent</li>
+              <li>Trailer embeds and character relationship maps</li>
+              <li>Color themes: romantic pink, royal plum, dark-cinema black, retro neon</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter">
+      <div class="container newsletter reveal">
+        <article class="cta-panel glass">
+          <span class="eyebrow">💌 Fan club energy</span>
+          <h3>Get the “what should I watch next?” newsletter</h3>
+          <p>
+            A stylish sign-up block for your future blog. You can connect this to a real email form later, or keep it as a mockup while you build the site.
+          </p>
+          <div class="signup">
+            <input class="search-input" type="email" placeholder="Enter your email for weekly K-drama picks" />
+            <button class="btn btn-primary" type="button">Join the list</button>
+          </div>
+          <div class="small-note">UI demo only — not connected to a real email service yet.</div>
+        </article>
+        <article class="credits glass">
+          <h4>About this build</h4>
+          <ul>
+            <li>Premium dark editorial interface</li>
+            <li>Animated cards, hover effects, and scroll reveals</li>
+            <li>Responsive layout that looks polished on desktop and mobile</li>
+            <li>Drama details rendered dynamically from structured content</li>
+            <li>Korea imagery included via free/licensed Wikimedia Commons backgrounds</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>Top K-Dramas of 2026 — premium concept site for your blog</div>
+      <div>Built as a single HTML file with animations, filters, and modal details</div>
     </div>
+  </footer>
 
-    <div class="card">
-        <h2>The WONDERfools</h2>
-        <div class="meta">Genre: Action, adventure, comedy, fantasy</div>
-        <p><strong>Summary:</strong> In a nostalgic 1999 setting, a group of misfits suddenly develops superpowers and must learn to work together while navigating chaos, identity, and friendship.</p>
-        <p><strong>Why it stands out:</strong> Its offbeat tone and ensemble structure bring something fresh to mainstream K-dramas. The mix of humor, action, and “found family” dynamics creates a fun, emotionally engaging ride.</p>
-        <p><strong>Best for:</strong> Fans of quirky group stories, superhero-style plots, and lighter fantasy with heart.</p>
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog glass">
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalImage" src="" alt="Drama visual" />
+          <div class="modal-overlay"></div>
+        </div>
+        <div class="modal-body">
+          <div id="modalBadges" class="pill-row" style="margin-top:0;margin-bottom:8px"></div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalSub" class="modal-sub"></p>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="k">Platform</div><div id="modalPlatform" class="v"></div></div>
+            <div class="stat-box"><div class="k">Release</div><div id="modalRelease" class="v"></div></div>
+            <div class="stat-box"><div class="k">Genre</div><div id="modalGenre" class="v"></div></div>
+            <div class="stat-box"><div class="k">Starring</div><div id="modalCast" class="v"></div></div>
+          </div>
+          <div class="detail-list">
+            <div class="detail-item">
+              <h5>Why watch</h5>
+              <p id="modalWhy"></p>
+            </div>
+            <div class="detail-item">
+              <h5>Story snapshot</h5>
+              <p id="modalStory"></p>
+            </div>
+            <div class="detail-item">
+              <h5>Blog angle</h5>
+              <p id="modalAngle"></p>
+            </div>
+          </div>
+          <div class="links">
+            <a id="modalInfo" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open info page</a>
+            <a id="modalPoster" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Poster / gallery</a>
+          </div>
+          <div class="source-note">Tip: if you want, this site can be upgraded next with a watchlist button, trailer embeds, or your own review/ranking system.</div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <div class="card">
-        <h2>Can This Love Be Translated?</h2>
-        <div class="meta">Genre: Romantic comedy, drama</div>
-        <p><strong>Summary:</strong> A top celebrity and a multilingual interpreter form an unexpected connection, navigating both language barriers and cultural differences in their growing relationship.</p>
-        <p><strong>Why it stands out:</strong> The global, language-focused premise gives this drama a wider appeal than typical workplace rom-coms. The chemistry-driven storytelling makes it especially easy to binge.</p>
-        <p><strong>Best for:</strong> Beginners or anyone looking for a smooth, charming entry into K-drama romance.</p>
-    </div>
+  <script>
+    const dramas = [
+      {
+        id: 'perfect-crown',
+        title: 'Perfect Crown',
+        status: 'Finished',
+        badges: ['Hot', 'Royal Romance'],
+        statusClass: 'live',
+        release: 'Apr 10 – May 16, 2026',
+        platform: 'Disney+ • MBC • Wavve',
+        genre: ['Romance','Comedy','Drama'],
+        filterTags: ['romance'],
+        cast: 'IU, Byeon Woo-seok, Steve Noh, Gong Seung-yeon',
+        blurb: 'Alternate-monarchy romance with contract marriage tension, glamorous styling, palace politics, and elite chemistry.',
+        story: 'Set in a 21st-century Korea ruled by a constitutional monarchy, a chaebol heiress enters a contract marriage with a melancholic grand prince to gain the one thing she lacks: royal status.',
+        why: 'Watch for a luxe palace-core aesthetic, opposites-attract chemistry, and rich visual world-building that feels both regal and modern.',
+        angle: 'Perfect for blog posts about best chemistry, best styling, most elegant romantic scenes, or “modern monarchy K-drama” recommendations.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gyeongbokgung%20%28palace%29.jpg',
+        infoUrl: 'https://mydramalist.com/781538-wife-of-a-21st-century-prince',
+        posterUrl: 'https://www.hancinema.net/korean_drama_Perfect_Crown-picture_2215145.html'
+      },
+      {
+        id: 'translated-love',
+        title: 'Can This Love Be Translated?',
+        status: 'Finished',
+        badges: ['Hot', 'Rom-Com'],
+        statusClass: 'live',
+        release: 'Jan 16, 2026',
+        platform: 'Netflix',
+        genre: ['Romance','Comedy','Drama'],
+        filterTags: ['romance','comedy'],
+        cast: 'Kim Seon-ho, Go Youn-jung, Fukushi Sota',
+        blurb: 'A multilingual interpreter and a top global celebrity collide in a romance where feelings are often softened, misread, or translated too honestly.',
+        story: 'The drama follows interpreter Ju Ho Jin and celebrity Cha Mu Hui as professional boundaries blur into emotional intimacy through interviews, travel, and public image management.',
+        why: 'If you love workplace romance, star-meets-commoner tension, and emotionally charged banter, this one hits all the sweet spots.',
+        angle: 'Ideal for “best modern rom-coms of 2026”, “celebrity romance”, or “K-dramas with elite chemistry and global settings”.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korea-Seoul-Changdeokgung-Hanbok.jpg',
+        infoUrl: 'https://mydramalist.com/750719-can-you-translate-this-love',
+        posterUrl: 'https://www.hancinema.net/korean_drama_Can_This_Love_Be_Translated_i_-picture_2155306.html'
+      },
+      {
+        id: 'wonderfools',
+        title: 'The WONDERfools',
+        status: 'Finished',
+        badges: ['Hot', 'Y2K Chaos'],
+        statusClass: 'live',
+        release: 'May 15, 2026',
+        platform: 'Netflix',
+        genre: ['Action','Adventure','Comedy','Fantasy'],
+        filterTags: ['fantasy','comedy'],
+        cast: 'Park Eun-bin, Cha Eun-woo, Kim Hae-sook, Choi Dae-hoon',
+        blurb: 'A 1999-set superpower comedy-action adventure where awkward townies gain unstable powers and stumble into saving Haeseong City.',
+        story: 'Against millennium doomsday panic, a group of unlikely heroes with messy supernatural abilities confront disappearances, cultish threats, and their own emotional baggage.',
+        why: 'It is energetic, weird, funny, heartfelt, and distinct — exactly the kind of ensemble chaos that becomes fan-favourite comfort viewing.',
+        angle: 'Great for “best found-family cast”, “retro 1999 aesthetics”, and “unexpectedly wholesome genre mashups”.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Myeongdong%20Neon%20at%20Night,%20Seoul.jpg',
+        infoUrl: 'https://mydramalist.com/768853-the-b-team',
+        posterUrl: 'https://www.hancinema.net/korean_drama_The_WONDERfools-picture_2228070.html'
+      },
+      {
+        id: 'my-royal-nemesis',
+        title: 'My Royal Nemesis',
+        status: 'Finished',
+        badges: ['Trending', 'Time-slip'],
+        statusClass: 'live',
+        release: 'May 8 – Jun 20, 2026',
+        platform: 'Netflix • SBS',
+        genre: ['Comedy','Romance','Fantasy','Drama'],
+        filterTags: ['fantasy','romance','comedy'],
+        cast: 'Im Ji-yeon, Heo Nam-jun, Jang Seung-jo',
+        blurb: 'A Joseon villainess wakes up in modern Seoul and collides with a ruthless chaebol heir in a sharp enemies-to-lovers fantasy rom-com.',
+        story: 'Once sentenced to death by poison, Kang Dan-sim opens her eyes in 2026 Korea inside the body of a struggling actress, where fate offers another chance at power and love.',
+        why: 'It is stylish, fish-out-of-water funny, romantic, and packed with delicious contrast between palace instincts and modern Seoul life.',
+        angle: 'Perfect for trope rankings, villainess-lead recommendations, or “best fantasy rom-coms with modern Seoul energy”.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%20Skyline%20Night%202018.jpg',
+        infoUrl: 'https://mydramalist.com/788412-brave-new-world',
+        posterUrl: 'https://www.hancinema.net/korean_drama_My_Royal_Nemesis-picture_2225945.html'
+      },
+      {
+        id: 'bloody-flower',
+        title: 'Bloody Flower',
+        status: 'Released',
+        badges: ['Thriller', 'Dark'],
+        statusClass: 'live',
+        release: 'Feb 4, 2026',
+        platform: 'Disney+',
+        genre: ['Crime','Mystery','Thriller'],
+        filterTags: ['thriller'],
+        cast: 'Ryeoun, Geum Sae-rok, Sung Dong-il',
+        blurb: 'A mystery thriller about a serial killer tied to unexplained healing power, law, justice, and dangerous moral ambiguity.',
+        story: 'As a supposed killer leaves a violent trail while claiming he can cure incurable disease, those in his orbit are pulled into a grim ethical showdown.',
+        why: 'Choose this if you want darker pacing, a more intense mood, and a sharp shift away from fluffy romance.',
+        angle: 'Strong fit for “best thrillers of 2026”, “dark Disney+ originals”, or mood-based watchlists for crime K-drama fans.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%20at%20night.jpg',
+        infoUrl: 'https://jazminemedia.com/2026-disney-kdramas-list/',
+        posterUrl: 'https://www.hancinema.net/'
+      },
+      {
+        id: 'in-your-radiant-season',
+        title: 'In Your Radiant Season',
+        status: 'Released',
+        badges: ['Melodrama', 'Healing'],
+        statusClass: 'live',
+        release: 'Feb 20, 2026',
+        platform: 'MBC • Disney+',
+        genre: ['Romance','Melodrama'],
+        filterTags: ['romance'],
+        cast: 'Chae Jong-hyeop, Lee Sung-kyung',
+        blurb: 'A memory-loss romance about a bright character designer and an emotionally guarded fashion creative learning how to reconnect with the past.',
+        story: 'An accident years earlier leaves emotional gaps and a lingering ache, but a new connection stirs old feelings and a chance to heal.',
+        why: 'A softer, emotionally rich option when you want comfort, visual warmth, and a romance that unfolds with tenderness.',
+        angle: 'Use this for healing-drama lists, emotionally mature romance recs, or “what to watch when you want something warm but not too light”.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korea-Seoul-Changdeokgung-Hanbok.jpg',
+        infoUrl: 'https://kpopnewswire.com/all-the-big-disney-k-drama-releases-for-2026-in-one-place/',
+        posterUrl: 'https://mydramalist.com/list/1GNAENN4'
+      },
+      {
+        id: 'gold-land',
+        title: 'Gold Land',
+        status: 'Released',
+        badges: ['Crime', 'Smuggling'],
+        statusClass: 'live',
+        release: 'Apr 29, 2026',
+        platform: 'Disney+',
+        genre: ['Crime','Thriller'],
+        filterTags: ['thriller'],
+        cast: 'Park Bo-young, Kim Sung-cheol, Lee Hyun-wook',
+        blurb: 'A crime thriller set around smuggling, greed, and dangerous choices after an airport worker ends up with gold bars tied to a criminal ring.',
+        story: 'What starts as possession of illicit gold becomes a high-stakes struggle against greed, violence, temptation, and survival.',
+        why: 'This gives you more danger, more pressure, and a compelling anti-hero style arc in a sleek thriller package.',
+        angle: 'Excellent for action/crime blog lists and “K-dramas with morally messy characters”.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seoul%20Skyline%20Night%202018.jpg',
+        infoUrl: 'https://jazminemedia.com/2026-disney-kdramas-list/',
+        posterUrl: 'https://kpopnewswire.com/all-the-big-disney-k-drama-releases-for-2026-in-one-place/'
+      },
+      {
+        id: 'see-you-at-work-tomorrow',
+        title: 'See You at Work Tomorrow!',
+        status: 'Upcoming',
+        badges: ['Upcoming', 'Office Romance'],
+        statusClass: 'upcoming',
+        release: 'Jun 22, 2026',
+        platform: 'Prime Video',
+        genre: ['Romance','Comedy'],
+        filterTags: ['romance','comedy'],
+        cast: 'Seo In-guk, Park Ji-hyun',
+        blurb: 'A workplace romance-comedy about routine, friction, and unexpected attraction between an employee and a cold supervisor.',
+        story: 'Daily office life turns emotionally charged when clashes at work begin uncovering the vulnerable connection underneath.',
+        why: 'If your blog readers love office dynamics and chemistry-first rom-coms, this is one to spotlight in an upcoming-release section.',
+        angle: 'Perfect for “upcoming rom-coms to watch”, office romance anticipation posts, and weekly release countdowns.',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/2020-08-24%20things%20places%20in%20south%20korea%20IMG%201017.jpg',
+        infoUrl: 'https://dramawanderlust.com/new-kdramas-june-2026/',
+        posterUrl: 'https://mydramalist.com/list/LZ8pRga4'
+      }
+    ];
 
-    <div class="card">
-        <h2>The Art of Sarah</h2>
-        <div class="meta">Genre: Mystery, thriller, psychological crime</div>
-        <p><strong>Summary:</strong> A layered identity mystery unfolds as secrets, deception, and multiple personas collide, blurring the line between truth and illusion.</p>
-        <p><strong>Why it stands out:</strong> Its tight 8-episode structure keeps the pacing sharp, while the psychological complexity rewards attentive viewers. This is very much a “just one more episode” type of show.</p>
-        <p><strong>Best for:</strong> Viewers who prefer stylish, twist-heavy thrillers over traditional romance.</p>
-    </div>
+    const cardGrid = document.getElementById('cardGrid');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    let activeFilter = 'all';
 
-    <div class="card">
-        <h2>In Your Radiant Season</h2>
-        <div class="meta">Genre: Romance, mystery, drama</div>
-        <p><strong>Summary:</strong> A soft, emotionally driven story that blends romance with light mystery elements, focusing on healing, connection, and personal growth.</p>
-        <p><strong>Why it stands out:</strong> Instead of relying on high drama, it leans into quiet emotional beats and character chemistry. It’s the kind of show that gradually pulls viewers in.</p>
-        <p><strong>Best for:</strong> Anyone looking for a comforting, slow-paced romance with meaningful emotional depth.</p>
-    </div>
+    function escapeHtml(str=''){
+      return str.replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
 
-    <div class="card">
-        <h2>Gold Land</h2>
-        <div class="meta">Genre: Crime, thriller, drama</div>
-        <p><strong>Summary:</strong> A high-stakes story of smuggling, greed, and betrayal, as characters spiral deeper into morally questionable choices.</p>
-        <p><strong>Why it stands out:</strong> Its darker tone and morally complex characters offer a strong contrast to lighter, romance-driven titles. It also highlights a different side of its lead actor’s range.</p>
-        <p><strong>Best for:</strong> Viewers who want intensity, tension, and gritty storytelling.</p>
-    </div>
+    function renderCards(){
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = dramas.filter(drama => {
+        const matchesFilter = activeFilter === 'all' || drama.filterTags.includes(activeFilter) || drama.genre.map(g => g.toLowerCase()).includes(activeFilter);
+        const haystack = [drama.title, drama.cast, drama.platform, drama.genre.join(' '), drama.blurb, drama.story, drama.why, drama.angle].join(' ').toLowerCase();
+        const matchesText = !query || haystack.includes(query);
+        return matchesFilter && matchesText;
+      });
 
-    <div class="card">
-        <h2>Notes from the Last Row</h2>
-        <div class="meta">Genre: Psychological thriller, drama</div>
-        <p><strong>Summary:</strong> A professor becomes entangled with a student in a disturbing, intellectual game of manipulation, obsession, and blurred moral boundaries.</p>
-        <p><strong>Why it stands out:</strong> Its literary roots and cerebral storytelling make it feel more like a prestige drama than a conventional thriller.</p>
-        <p><strong>Best for:</strong> Viewers who enjoy slow-burn tension, psychological depth, and character-driven suspense.</p>
-    </div>
+      if(!filtered.length){
+        cardGrid.innerHTML = `
+          <article class="editorial glass" style="grid-column:1/-1;padding:28px">
+            <h3 style="margin:0 0 8px">No exact match found</h3>
+            <p style="margin:0;color:var(--muted)">Try searching by title, actor, platform, or mood — for example: <em>IU</em>, <em>fantasy</em>, <em>Netflix</em>, or <em>office romance</em>.</p>
+          </article>
+        `;
+        return;
+      }
 
-    <div class="card">
-        <h2>The Husband</h2>
-        <div class="meta">Genre: Romantic thriller, mystery</div>
-        <p><strong>Summary:</strong> After his wife is kidnapped, a husband becomes entangled in a dangerous web involving murder-for-hire allegations and hidden secrets—forcing him into a desperate fight for truth.</p>
-        <p><strong>Why it stands out:</strong> It combines emotional stakes with a fast-moving plot, making it both gripping and emotionally engaging.</p>
-        <p><strong>Best for:</strong> Fans of relationship-driven thrillers with constant tension and twists.</p>
-    </div>
+      cardGrid.innerHTML = filtered.map(drama => `
+        <article class="card reveal" data-id="${escapeHtml(drama.id)}" tabindex="0" role="button" aria-label="Open details for ${escapeHtml(drama.title)}">
+          <div class="card-media">
+            <img src="${escapeHtml(drama.image)}" alt="${escapeHtml(drama.title)} visual" loading="lazy" />
+            <div class="card-gradient"></div>
+          </div>
+          <div class="card-badges">
+            <span class="badge ${escapeHtml(drama.statusClass)}">${escapeHtml(drama.status)}</span>
+            ${drama.badges.map(b=>`<span class="badge">${escapeHtml(b)}</span>`).join('')}
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">${escapeHtml(drama.title)}</h3>
+            <div class="meta">
+              <span>${escapeHtml(drama.release)}</span>
+              <span>${escapeHtml(drama.platform)}</span>
+            </div>
+            <p class="card-desc">${escapeHtml(drama.blurb)}</p>
+          </div>
+        </article>
+      `).join('');
 
-    <div class="card">
-        <h2>Undercover Miss Hong</h2>
-        <div class="meta">Genre: Workplace comedy, romance</div>
-        <p><strong>Summary:</strong> Set against a retro, late-1990s corporate backdrop, this story follows an undercover operation that turns into a workplace romance filled with humor and tension.</p>
-        <p><strong>Why it stands out:</strong> The nostalgic setting gives it personality, while the strong lead chemistry keeps it entertaining and easy to follow.</p>
-        <p><strong>Best for:</strong> Viewers seeking a lighter, character-driven office rom-com.</p>
-    </div>
+      activateReveal();
+      attachCardEvents();
+    }
 
-    <div class="card">
-        <h2>See You at Work Tomorrow!</h2>
-        <div class="meta">Genre: Workplace romantic comedy</div>
-        <p><strong>Summary:</strong> A burnt-out employee and a notoriously difficult boss slowly build trust and emotional connection in a familiar office setting.</p>
-        <p><strong>Why it stands out:</strong> Its relatable workplace dynamics and classic slow-burn structure make it highly approachable.</p>
-        <p><strong>Best for:</strong> Fans of traditional office romances and webtoon-style storytelling.</p>
-    </div>
+    const modal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModal');
 
-    <div class="card">
-        <h2>Doctor on the Edge</h2>
-        <div class="meta">Genre: Medical, romance, slice of life</div>
-        <p><strong>Summary:</strong> Set on a scenic island, this drama follows medical professionals navigating personal struggles while helping their community heal.</p>
-        <p><strong>Why it stands out:</strong> Its calm, restorative tone and scenic setting provide a refreshing alternative to fast-paced urban dramas.</p>
-        <p><strong>Best for:</strong> Viewers who enjoy healing dramas with a focus on everyday life and emotional recovery.</p>
-    </div>
+    function openModal(id){
+      const drama = dramas.find(d => d.id === id);
+      if(!drama) return;
+      document.getElementById('modalImage').src = drama.image;
+      document.getElementById('modalImage').alt = `${drama.title} visual`;
+      document.getElementById('modalTitle').textContent = drama.title;
+      document.getElementById('modalSub').textContent = drama.blurb;
+      document.getElementById('modalPlatform').textContent = drama.platform;
+      document.getElementById('modalRelease').textContent = drama.release;
+      document.getElementById('modalGenre').textContent = drama.genre.join(' • ');
+      document.getElementById('modalCast').textContent = drama.cast;
+      document.getElementById('modalWhy').textContent = drama.why;
+      document.getElementById('modalStory').textContent = drama.story;
+      document.getElementById('modalAngle').textContent = drama.angle;
+      document.getElementById('modalInfo').href = drama.infoUrl;
+      document.getElementById('modalPoster').href = drama.posterUrl;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="pill">${drama.status}</span>
+        ${drama.badges.map(b => `<span class="pill">${escapeHtml(b)}</span>`).join('')}
+      `;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
 
-    <div class="card">
-        <h2>We Are All Trying Here</h2>
-        <div class="meta">Genre: Black comedy, slice of life, psychological drama</div>
-        <p><strong>Summary:</strong> A character-driven exploration of people working in the film industry, dealing with insecurity, ambition, and personal identity.</p>
-        <p><strong>Why it stands out:</strong> Strong writing and realistic character work make it one of the most thoughtful dramas of the year.</p>
-        <p><strong>Best for:</strong> Viewers who prioritize storytelling depth and emotional realism over plot twists.</p>
-    </div>
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
 
-    <div class="card">
-        <h2>Also Worth Watching</h2>
-        <ul>
-            <li><strong>Portraits of Delusion:</strong> A gothic historical mystery with strong atmosphere and major star pairing.</li>
-            <li><strong>The Remarried Empress:</strong> A highly anticipated fantasy adaptation with a powerful cast and built-in fanbase.</li>
-            <li><strong>Spooky in Love:</strong> A playful mix of supernatural elements and romantic comedy.</li>
-            <li><strong>Agent Kim Reactivated:</strong> A fast-paced action thriller driven by revenge and family stakes.</li>
-        </ul>
-    </div>
+    function attachCardEvents(){
+      document.querySelectorAll('.card').forEach(card => {
+        const handler = () => openModal(card.dataset.id);
+        card.addEventListener('click', handler);
+        card.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+    }
 
-    <div class="card">
-        <h2>Conclusion</h2>
-        <p>The 2026 K-drama lineup stands out for its variety—offering something for every type of viewer, from casual Netflix browsers to long-time fans looking for deeper storytelling. Whether you start with a polished hit like Perfect Crown or dive into something darker like The Art of Sarah, there’s no shortage of quality options.</p>
-        <p>If you’re building your watchlist, this is the perfect year to explore different genres—and maybe discover a new favorite along the way.</p>
-    </div>
+    function activateReveal(){
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.12});
+      reveals.forEach(el => observer.observe(el));
+    }
 
-</main>
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
 
-<footer>
-    &copy; 2026 Top K-Dramas of 2026 Blog
-</footer>
+    searchInput.addEventListener('input', renderCards);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; renderCards(); searchInput.focus(); });
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
 
+    renderCards();
+    activateReveal();
+  </script>
 </body>
 </html>
